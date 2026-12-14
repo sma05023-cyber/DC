@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<title>DC 퇴직연금 계산기</title>
+<title>충청남도교육청 교육공무직원 DC 퇴직연금 계산기</title>
 <link rel="stylesheet" as="style" crossorigin
   href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -23,32 +23,37 @@ body{
   margin:0; padding:40px 20px; background-color:var(--canvas); color:var(--ink);
   -webkit-font-smoothing:antialiased; word-break:keep-all;
 }
-.layout-wrapper{display:flex; gap:25px; max-width:1500px; margin:0 auto; align-items:flex-start;}
-.calculator-container{flex:6; display:flex; flex-direction:column; gap:20px; min-width:0;}
-.example-container{flex:4; background-color:var(--surface); border:1px solid var(--line);
-  border-radius:var(--radius-lg); box-shadow:var(--shadow-1); overflow:hidden; position:sticky; top:40px;}
-.main-header{background-color:var(--surface); color:var(--brand-ink); font-size:1.5em; font-weight:800;
-  text-align:center; padding:24px; border-radius:var(--radius-lg); border:1px solid var(--line);
+.layout-wrapper{display:flex; gap:25px; max-width:1540px; margin:0 auto; align-items:flex-start;}
+.calculator-container{flex:6.2; display:flex; flex-direction:column; gap:20px; min-width:0;}
+.example-container{flex:3.8; background-color:var(--surface); border:1px solid var(--line);
+  border-radius:var(--radius-lg); box-shadow:var(--shadow-1); overflow:hidden; position:sticky; top:30px; max-height:calc(100vh - 60px); display:flex; flex-direction:column;}
+.main-header{background-color:var(--surface); color:var(--brand-ink); font-size:1.45em; font-weight:800;
+  text-align:center; padding:22px 24px; border-radius:var(--radius-lg); border:1px solid var(--line);
   box-shadow:var(--shadow-1); letter-spacing:-0.5px;}
-.content-box{background-color:var(--surface); padding:35px 40px; border:1px solid var(--line);
+.main-header .sub-badge{display:inline-block; font-size:0.58em; font-weight:700; color:var(--brand);
+  background:var(--brand-soft); border:1px solid var(--brand-line); padding:4px 10px; border-radius:20px; margin-left:8px; vertical-align:middle;}
+.content-box{background-color:var(--surface); padding:32px 36px; border:1px solid var(--line);
   border-radius:var(--radius-lg); box-shadow:var(--shadow-1); overflow-x:auto;}
 .section-title-row{display:flex; justify-content:space-between; align-items:flex-start; gap:15px;
-  margin-bottom:25px; padding-bottom:12px; border-bottom:1px solid var(--line);}
+  margin-bottom:22px; padding-bottom:12px; border-bottom:1px solid var(--line);}
 .section-title-row h2{flex:1; margin:0; padding:0; border:none;}
-h2{font-size:1.25em; color:var(--ink); margin-top:0; margin-bottom:25px; padding-bottom:12px;
+h2{font-size:1.22em; color:var(--ink); margin-top:0; margin-bottom:22px; padding-bottom:12px;
   border-bottom:1px solid var(--line); font-weight:800; letter-spacing:-0.3px;}
-label{display:block; font-size:0.9em; font-weight:700; color:var(--ink-2); margin-bottom:8px;}
-input[type=text], input[type=date], select{
-  width:100%; padding:10px 14px; background-color:var(--canvas); border:1px solid var(--line);
-  border-radius:8px; font-size:0.95em; box-sizing:border-box; font-family:inherit; color:var(--ink);
+label{display:block; font-size:0.88em; font-weight:700; color:var(--ink-2); margin-bottom:7px;}
+input[type=text], input[type=number], input[type=date], select{
+  width:100%; padding:10px 13px; background-color:var(--canvas); border:1px solid var(--line);
+  border-radius:8px; font-size:0.94em; box-sizing:border-box; font-family:inherit; color:var(--ink);
   transition:border-color .15s, background .15s, box-shadow .15s;}
 input:focus, select:focus{outline:none; background-color:var(--surface); border-color:var(--brand);
   box-shadow:0 0 0 3px rgba(29,78,216,.12);}
 input:invalid{border-color:var(--danger);}
-.info-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
-.btn-confirm{width:100%; background-color:var(--brand); color:white; font-size:1.05em; font-weight:700;
-  border:none; padding:16px; border-radius:var(--radius); cursor:pointer;
-  transition:background-color .15s, transform .1s; margin-top:10px; letter-spacing:-0.2px;}
+.info-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+.field-hint{font-size:0.78em; color:var(--ink-3); margin-top:5px; line-height:1.4;}
+.alert-banner{grid-column:1/-1; display:none; background-color:var(--danger-soft); border:1px solid var(--danger-line);
+  color:#991b1b; padding:12px 15px; border-radius:8px; font-size:0.86em; line-height:1.55; font-weight:600;}
+.btn-confirm{width:100%; background-color:var(--brand); color:white; font-size:1.03em; font-weight:700;
+  border:none; padding:15px; border-radius:var(--radius); cursor:pointer;
+  transition:background-color .15s, transform .1s; margin-top:14px; letter-spacing:-0.2px;}
 .btn-confirm:hover{background-color:var(--brand-ink);}
 .btn-confirm:active{transform:scale(0.99);}
 .btn-add{padding:8px 14px; background-color:var(--surface); color:var(--ink-2); border:1px solid var(--line);
@@ -59,28 +64,33 @@ input:invalid{border-color:var(--danger);}
 .btn-delete:hover{background-color:#dc2626;}
 table.calc-table{width:100%; border-collapse:collapse; margin-top:10px; background-color:var(--surface); table-layout:auto;}
 table.calc-table th, table.calc-table td{border:1px solid var(--line); padding:10px 8px; text-align:center; vertical-align:middle;}
-table.calc-table th{background-color:var(--canvas); color:var(--ink); font-weight:700; font-size:0.9em;}
-table.calc-table td input[type=text]{width:100%; padding:8px 6px; text-align:right; background-color:var(--surface);
+table.calc-table th{background-color:var(--canvas); color:var(--ink); font-weight:700; font-size:0.88em;}
+table.calc-table td input[type=text]{width:100%; padding:8px 8px; text-align:right; background-color:var(--surface);
   box-sizing:border-box; font-weight:600; border-radius:6px;}
-table.calc-table td.row-dc-amt{font-weight:700; color:var(--danger); font-size:1.05em; text-align:right; padding-right:15px;}
+table.calc-table td.row-dc-amt{font-weight:800; color:var(--danger); font-size:1.05em; text-align:right; padding-right:12px;}
+.formula-preview{font-size:0.74em; color:var(--ink-3); font-weight:500; margin-top:4px; text-align:right; line-height:1.35;}
 .sum-row td{background-color:var(--canvas); font-weight:800; color:var(--ink);}
-.result-box{background-color:var(--canvas); border:1px solid var(--line); border-radius:12px; padding:25px; margin-bottom:20px;}
+.month-edit-box{display:flex; align-items:center; justify-content:center; gap:6px; margin-top:7px; flex-wrap:wrap; font-size:0.78em; color:var(--ink-2);}
+.month-edit-box input[type=number]{width:56px; padding:4px 6px; text-align:center; font-weight:700; font-size:0.95em; background:#fff;}
+.result-box{background-color:var(--canvas); border:1px solid var(--line); border-radius:12px; padding:24px; margin-bottom:20px;}
 .result-row{display:flex; justify-content:space-between; align-items:center; font-size:1.05em; margin-bottom:12px;
   padding-bottom:12px; border-bottom:1px dashed var(--line); color:var(--ink-2);}
 .result-row:last-child{border-bottom:none; margin-bottom:0; padding-bottom:0;}
 .result-row.total-row{font-size:1.2em; font-weight:800; color:var(--brand-ink); padding-top:10px;}
-.result-row input[type=text]{width:150px; text-align:right; font-weight:700; padding:8px 10px;}
+.result-row input[type=text]{width:160px; text-align:right; font-weight:700; padding:8px 10px; background:#fff;}
 .example-header{background-color:var(--surface); border-bottom:1px solid var(--line); color:var(--ink);
-  font-weight:800; font-size:1.1em; padding:20px;}
-.example-body{padding:30px; font-size:0.95em; line-height:1.7; color:var(--ink-2); height:100%; overflow-y:auto;}
-.ex-subtitle{font-weight:800; font-size:1.05em; margin-top:25px; margin-bottom:10px; color:var(--ink);
-  border-bottom:2px solid var(--line); padding-bottom:8px;}
-.ex-box{background-color:var(--canvas); padding:15px; border-radius:8px; border:1px solid var(--line);
-  margin-bottom:15px; font-size:0.95em; color:var(--ink); line-height:1.6;}
+  font-weight:800; font-size:1.08em; padding:18px 22px; flex-shrink:0;}
+.example-body{padding:24px; font-size:0.92em; line-height:1.68; color:var(--ink-2); overflow-y:auto;}
+.ex-subtitle{font-weight:800; font-size:1.02em; margin-top:22px; margin-bottom:10px; color:var(--ink);
+  border-bottom:2px solid var(--line); padding-bottom:7px;}
+.ex-box{background-color:var(--canvas); padding:14px 15px; border-radius:8px; border:1px solid var(--line);
+  margin-bottom:14px; font-size:0.93em; color:var(--ink); line-height:1.6;}
 .memo-box{background-color:var(--warning-soft); border:1px solid var(--warning-line); border-radius:8px;
-  padding:18px 20px; margin-bottom:20px; color:var(--warning-text); font-size:0.95em; line-height:1.7;}
+  padding:16px 18px; margin-bottom:18px; color:var(--warning-text); font-size:0.9em; line-height:1.68;}
 .memo-box ul{margin:0; padding-left:20px;}
-.memo-box li{margin-bottom:6px;}
+.memo-box li{margin-bottom:5px;}
+.upload-log{display:none; background:var(--brand-soft); border:1px solid var(--brand-line); color:var(--brand-ink);
+  border-radius:8px; padding:12px 15px; margin-bottom:15px; font-size:0.84em; line-height:1.6;}
 .header-actions{display:flex; gap:8px; white-space:nowrap; align-items:center;}
 .btn-reset, .btn-print, .btn-upload{display:flex; align-items:center; gap:6px; border-radius:8px; padding:8px 12px;
   cursor:pointer; font-family:inherit; font-weight:700; font-size:0.85em; transition:all .15s;}
@@ -95,18 +105,18 @@ table.calc-table td.row-dc-amt{font-weight:700; color:var(--danger); font-size:1
 .vm-title{font-weight:800; font-size:0.9em; color:var(--warning-text); margin-bottom:10px;}
 .vm-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin-bottom:10px;}
 .vm-chk-item{display:flex; align-items:center; gap:6px; background-color:var(--surface); border:1px solid var(--warning-line);
-  border-radius:6px; padding:6px 8px; font-size:0.85em; font-weight:600; color:var(--ink-2);}
+  border-radius:6px; padding:6px 8px; font-size:0.85em; font-weight:600; color:var(--ink-2); cursor:pointer;}
 .vm-chk-item input{width:auto; margin:0;}
-.vm-note{font-size:0.8em; color:var(--warning-text); line-height:1.5;}
-.case-badge{display:inline-block; margin-top:6px; font-size:0.75em; font-weight:700; padding:3px 7px; border-radius:5px;}
-.case-badge.standard{background-color:var(--success-soft); color:var(--success-text);}
-.case-badge.partial{background-color:var(--warning-soft); color:var(--warning-text);}
+.vm-note{font-size:0.8em; color:var(--warning-text); line-height:1.55;}
+.case-badge{display:inline-block; margin-top:6px; font-size:0.75em; font-weight:700; padding:3px 8px; border-radius:5px;}
+.case-badge.standard{background-color:var(--success-soft); color:var(--success-text); border:1px solid var(--success-line);}
+.case-badge.partial{background-color:var(--warning-soft); color:var(--warning-text); border:1px solid var(--warning-line);}
 .vac-cell-inner{display:flex; flex-direction:column; gap:8px; text-align:left;}
-.vac-cell-inner label{font-size:0.75em; margin-bottom:2px;}
+.vac-cell-inner label{font-size:0.76em; margin-bottom:2px;}
 .feature-box{background-color:var(--brand-soft); border:1px solid var(--brand-line); border-radius:8px;
-  padding:15px; margin-bottom:20px; font-size:0.95em; color:var(--brand-ink); line-height:1.6;}
+  padding:15px; margin-bottom:18px; font-size:0.91em; color:var(--brand-ink); line-height:1.65;}
 .feature-box ul{margin:0; padding-left:18px;}
-.feature-box li{margin-bottom:6px;}
+.feature-box li{margin-bottom:5px;}
 
 #printSheet{display:none;}
 @media print{
@@ -115,15 +125,15 @@ table.calc-table td.row-dc-amt{font-weight:700; color:var(--danger); font-size:1
   .layout-wrapper{ display:none !important; }
   #printSheet{ display:block !important; }
 }
-.p-title{ text-align:center; font-size:21px; font-weight:800; letter-spacing:6px; margin-bottom:22px; }
-.p-table{ width:100%; border-collapse:collapse; font-size:13px; margin-bottom:16px; }
-.p-table th, .p-table td{ border:1px solid #333; padding:7px 10px; }
-.p-table th{ background:#f2f2f2; width:15%; text-align:center; font-weight:700; }
+.p-title{ text-align:center; font-size:21px; font-weight:800; letter-spacing:5px; margin-bottom:20px; }
+.p-table{ width:100%; border-collapse:collapse; font-size:12.5px; margin-bottom:15px; }
+.p-table th, .p-table td{ border:1px solid #333; padding:7px 9px; }
+.p-table th{ background:#f2f2f2; width:16%; text-align:center; font-weight:700; }
 .p-table td{ text-align:left; }
-.p-year-table th, .p-year-table td{ border:1px solid #333; padding:6px 8px; font-size:12.5px; text-align:center; }
-.p-year-table th{ background:#f2f2f2; }
-.p-formula{ border:1px solid #333; padding:12px 14px; font-size:12.5px; line-height:1.7; margin-bottom:16px; }
-.p-final th, .p-final td{ border:1px solid #333; padding:9px; font-size:14px; text-align:center; }
+.p-year-table th, .p-year-table td{ border:1px solid #333; padding:6px 7px; font-size:12px; text-align:center; }
+.p-year-table th{ background:#f2f2f2; width:auto; }
+.p-formula{ border:1px solid #333; padding:11px 13px; font-size:12px; line-height:1.68; margin-bottom:15px; }
+.p-final th, .p-final td{ border:1px solid #333; padding:9px; font-size:13.5px; text-align:center; width:33.3%; }
 .p-final th{ background:#f2f2f2; }
 .p-final td.hl{ color:#b91c1c; font-weight:800; }
 </style>
@@ -132,7 +142,9 @@ table.calc-table td.row-dc-amt{font-weight:700; color:var(--danger); font-size:1
 <div class="layout-wrapper">
   <div class="calculator-container">
 
-    <div class="main-header">학교회계 교육공무직원 퇴직연금(DC) 계산기</div>
+    <div class="main-header">
+      학교회계 교육공무직원 퇴직연금(DC) 계산기
+    </div>
 
     <div class="content-box">
       <div class="section-title-row">
@@ -142,8 +154,8 @@ table.calc-table td.row-dc-amt{font-weight:700; color:var(--danger); font-size:1
         </div>
       </div>
       <div class="info-grid">
-        <div><label>성 명</label><input type="text" id="workerName" placeholder=""></div>
-        <div><label>직위 (직종)</label><input type="text" id="jobTitle" placeholder=""></div>
+        <div><label>성 명</label><input type="text" id="workerName" placeholder="예: 홍길동"></div>
+        <div><label>직위 (직종)</label><input type="text" id="jobTitle" placeholder="예: 조리실무사, 교무행정사"></div>
         <div>
           <label>근무 형태</label>
           <select id="workerType" onchange="toggleVacationUI()">
@@ -152,25 +164,30 @@ table.calc-table td.row-dc-amt{font-weight:700; color:var(--danger); font-size:1
           </select>
         </div>
         <div>
-          <label>근무 시간</label>
+          <label>1일 소정근로시간</label>
           <select id="workHours">
-            <option value="8">8시간</option>
-            <option value="5">5시간</option>
+            <option value="8">8시간(209시간)</option>
+            <option value="5">5시간(130시간)</option>
           </select>
         </div>
-        <div><label>입사일 (DC 가입 개시일, 예: 정규직 전환일)</label>
-          <input type="date" id="startDate" min="1900-01-01" max="2100-12-31" oninput="clampDateYear(this)" onchange="clampDateYear(this)">
+        <div>
+          <label>입사일 (DC 가입 개시일)</label>
+          <input type="date" id="startDate" min="1900-01-01" max="2100-12-31" oninput="clampDateYear(this); checkRetireDateNotice();" onchange="clampDateYear(this); checkRetireDateNotice();">
         </div>
-        <div><label>퇴직금 산정 종료일 (근무 마지막일)</label>
-          <input type="date" id="endDate" min="1900-01-01" max="2100-12-31" oninput="clampDateYear(this)" onchange="clampDateYear(this)">
+        <div>
+          <label>산정 종료일 (마지막 근무일)</label>
+          <input type="date" id="endDate" min="1900-01-01" max="2100-12-31" oninput="clampDateYear(this); checkRetireDateNotice();" onchange="clampDateYear(this); checkRetireDateNotice();">
         </div>
 
+        <div class="alert-banner" id="dateNoticeBanner"></div>
+
         <div class="vacation-month-box" id="vacationMonthBox" style="display:none;">
-          <div class="vm-title">📌 우리 학교의 실제 방학월을 선택하세요 (기본값: 7·8·1·2월)</div>
+          <div class="vm-title">📌 해당 학교(기관)의 방학 기간 월을 선택하세요 (지침 예시 기본값: 1·2·7·8월)</div>
           <div class="vm-grid" id="vmGrid"></div>
-          <div class="vm-note">※ 노동부 행정해석(퇴직연금복지과-2080, 2015.6.29.)에 따라 학교마다 방학기간이 다를 수 있으므로, 모든 학교에 동일한 방학월을 일괄 적용하는 것은 부적절합니다. 반드시 해당 학교의 실제 방학월로 수정해주세요.<br>
-          ※ 엑셀 업로드 시 이 체크박스 설정을 기준으로 학기중/방학중 임금이 자동 분리 합산됩니다.<br>
-          ※ 퇴직금 산정 종료일은 입력하신 날짜(근무 마지막일 또는 매년 2월 28일 등)를 그대로 포함하여 계산되며, 중도채용/중도퇴직 여부는 자동으로 판별됩니다.</div>
+          <div class="vm-note">
+            ※ <strong>충청남도교육청 교육공무직원 보수업무 등 처리지침(2026. 3. 1. 적용)</strong>에 따라 연간 임금총액에서 방학 기간 월(예: 7, 8, 1, 2월)의 임금총액을 제외한 학기 중 월(예: 3, 4, 5, 6, 9, 10, 11, 12월)의 임금총액을 학기 중 월수로 나누어 산정합니다.<br>
+            ※ 학교 학사일정상 방학 월 구성이 다른 경우 체크박스를 조정하세요. 엑셀 업로드 시 체크된 방학 월을 기준으로 학기 중 월단위 임금이 자동 분리됩니다.
+          </div>
         </div>
       </div>
       <button class="btn-confirm" onclick="generatePeriods()">연도별 산정기간 생성</button>
@@ -180,67 +197,71 @@ table.calc-table td.row-dc-amt{font-weight:700; color:var(--danger); font-size:1
       <div class="section-title-row">
         <h2>2. 산정기간별 임금총액 입력 (세전)</h2>
         <div class="header-actions">
-          <label for="excelUpload" class="btn-upload">📄 급여 엑셀 다중 업로드 (스마트 자동입력)</label>
+          <label for="excelUpload" class="btn-upload">📄 급여 엑셀 다중 업로드 (NEIS 자동분류)</label>
           <input type="file" id="excelUpload" accept=".xls,.xlsx" multiple style="display:none;" onchange="handleExcelUpload(event)">
         </div>
       </div>
+      <div class="upload-log" id="uploadLogBox"></div>
       <div class="memo-box">
         <ul>
-          <li><strong>상시근무자:</strong> 그 산정기간 동안 실제 지급받은 임금총액(명절휴가비·정기상여금·연차미사용수당 포함)을 그대로 12로 나눔</li>
-          <li><strong>방학중 비근무자:</strong> ① 학기중 임금합계 ÷ 학기중월수 + ② 연1회성 항목합계(명절휴가비+정기상여금+연차미사용수당) ÷ 12 를 구한 뒤, 여기에 근속월수 ÷ 12를 곱함</li>
-          <li>※ 계약직→정규직 전환처럼 DC 가입 개시일이 회계연도 중간인 경우, 엑셀에 12개월치 급여가 다 들어있어도 입사일(가입 개시일) 이후 월만 자동으로 걸러서 반영됩니다.</li>
-          <li style="color:var(--danger); font-weight:700;">※ (주의) 가족수당, 맞춤형복지비, 자기계발비는 어느 경우든 임금총액에서 제외</li>
+          <li><strong>상시전일근무자 (표준 12개월):</strong> 연간 임금총액(월단위 + 연단위) × 1/12</li>
+          <li><strong>상시전일근무자 (회계연도 중 채용·퇴직 — 지침 예시1):</strong> [(재직기간 월단위 임금총액 ÷ 근무개월수) + (연단위 임금총액 ÷ 12)] × (근속개월수 ÷ 12)</li>
+          <li><strong>방학 중 비근무자 (표준연도 — 지침 예시2):</strong> (학기 중 월단위 임금총액 ÷ 학기 중 개월수) + (연단위 임금총액 ÷ 12)</li>
+          <li><strong>방학 중 비근무자 (회계연도 중 채용·퇴직 — 지침 예시3·4):</strong> [(학기 중 월단위 임금총액 ÷ 해당기간 학기 중 개월수) + (연단위 임금총액 ÷ 12)] × (근속개월수 ÷ 12)</li>
+          <li>※ <strong>월중 입·퇴사 또는 계속근로 제외 휴직(1년 초과 육아휴직, 업무 외 질병휴직 등)</strong>이 있는 경우 각 행의 <strong>개월 수 입력칸</strong>을 실제 인정 개월 수로 직접 조정할 수 있습니다.</li>
+          <li style="color:var(--danger); font-weight:700;">※ 임금 산정 제외 항목: 가족수당, 맞춤형복지비, 자기계발비 (연장·야간·휴일근로수당은 월단위 임금에 포함)</li>
         </ul>
       </div>
       <table class="calc-table" id="table-wage">
         <thead>
           <tr>
-            <th style="width:32%;">산정 기간 (연도 자동인식 / 케이스 자동판별)</th>
-            <th style="width:38%;">임금 정보</th>
+            <th style="width:34%;">회계연도 산정기간 및 인정 개월 수</th>
+            <th style="width:38%;">임금 내역 (월단위 / 연단위 분리)</th>
             <th style="width:20%;">해당연도 부담금(원)</th>
-            <th style="width:10%;">관리</th>
+            <th style="width:8%;">관리</th>
           </tr>
         </thead>
         <tbody id="tbody-wage"></tbody>
         <tfoot>
           <tr class="sum-row">
-            <td colspan="2">총 합계</td>
+            <td colspan="2">부담금 총 합계 (각 회계연도 원단위 올림 합산)</td>
             <td><span id="wage-sum-total" style="color:var(--brand-ink); font-size:1.1em; display:block; text-align:right; padding-right:6px;">0</span></td>
             <td></td>
           </tr>
         </tfoot>
       </table>
       <div style="text-align:right; margin-top:10px;">
-        <button class="btn-add" onclick="addCustomRow()">+ 빈 칸 추가하기 (상시근무자용)</button>
+        <button class="btn-add" onclick="addCustomRow()">+ 산정기간 행 수동 추가</button>
       </div>
-      <button class="btn-confirm" style="margin-top:35px;" onclick="calculateFinalResults()">최종 적립액 산출결과 보기</button>
+      <button class="btn-confirm" style="margin-top:30px;" onclick="calculateFinalResults()">최종 적립액 산출결과 보기</button>
     </div>
 
     <div class="content-box" id="resultSection" style="display:none;">
       <div class="section-title-row">
         <h2>3. 퇴직연금(DC) 부담금 산출결과</h2>
         <div class="header-actions">
-          <button type="button" class="btn-print" onclick="doPrint()">🖨 인쇄하기</button>
+          <button type="button" class="btn-print" onclick="doPrint()">🖨 산정서 인쇄하기</button>
         </div>
       </div>
       <div class="feature-box">
-        <strong>□ DC형 부담금 계산 방식:</strong><br>
-        상시근무자: 그 기간 실제 임금총액(명절휴가비·정기상여금·연차미사용수당 포함) ÷ 12<br>
-        방학중 비근무자: [ 학기중 정기임금합계 ÷ 학기중월수 + (명절휴가비+정기상여금+연차미사용수당) ÷ 12 ] × (근속월수 ÷ 12)<br>
-        ※ 최종 퇴직연금 부담금에서 원단위는 올림 처리 적용 (예: 1,350,125원 → 1,350,130원)
+        <strong>□ 충청남도교육청 지침(2026. 3. 1. 적용) DC형 부담금 산식:</strong><br>
+        • <strong>상시전일근무자:</strong> 연간 임금총액 × 1/12 &nbsp;<span style="font-size:0.9em;">(단, 중도 채용·퇴직 시: [월단위 임금총액 ÷ 근무개월수 + 연단위 임금총액 ÷ 12] × 근속개월수 ÷ 12)</span><br>
+        • <strong>방학 중 비근무자:</strong> [학기 중 월단위 임금총액 ÷ 학기 중 개월수 + 연단위 임금총액 ÷ 12] × (근속개월수 ÷ 12)<br>
+        ※ 연단위 임금총액 = 명절휴가비 + 정기상여금 + 당해연도 연차유급휴가 미사용수당<br>
+        ※ 최종 퇴직연금 부담금에서 <strong>원단위는 올림</strong> 처리 (예: 1,350,535.8원 → 1,350,540원)
       </div>
 
       <div class="result-box">
         <div class="result-row">
-          <span>▶ 퇴직금 총액</span>
+          <span>▶ 퇴직연금 부담금 총액</span>
           <span id="f-total-payment">0 원</span>
         </div>
         <div class="result-row">
-          <span>▶ 기적립 퇴직금 (수기입력)</span>
+          <span>▶ 기적립 부담금 (수기입력)</span>
           <span><input type="text" id="prevAccrued" value="0" oninput="formatMoneyInput(this); updateSettlement();"> 원</span>
         </div>
         <div class="result-row total-row">
-          <span>▶ 금회 적립 퇴직금 (총액 - 기적립)</span>
+          <span>▶ 금회 적립할 부담금 (총액 - 기적립)</span>
           <span id="f-this-time">0 원</span>
         </div>
       </div>
@@ -249,93 +270,87 @@ table.calc-table td.row-dc-amt{font-weight:700; color:var(--danger); font-size:1
   </div>
 
   <div class="example-container">
-    <div class="example-header">퇴직연금(DC) 적립 및 산정 기준 안내</div>
+    <div class="example-header">충남교육청 DC 부담금 산정 기준 안내</div>
     <div class="example-body">
 
       <div class="feature-box">
         <ul>
-          <li>학교별 방학월을 직접 체크박스로 지정 가능 (기본값 7·8·1·2월, 자유 수정)</li>
-          <li>입사일·퇴직금 산정 종료일 기준으로 각 산정기간이 <strong>표준연도</strong> / <strong>부분근무(중도채용·퇴직)</strong>로 완전 자동 판별</li>
-          <li>NEIS 급여대장(월별 컬럼 형식) 업로드 시, 매칭된 산정기간의 실제 근무 개월만 필터링해서 자동 반영</li>
-          <li style="color:var(--warning-text);">※ 상시근무자와 방학중 비근무자는 산정 공식 자체가 다릅니다.</li>
+          <li><strong>적용 지침:</strong> 충청남도교육청 교육공무직원 보수업무 등 처리지침 (2026. 3. 1. 적용, 제7장 퇴직급여제도)</li>
+          <li><strong>법령 근거:</strong> 근로자퇴직급여 보장법 제20조 (확정기여형퇴직연금제도의 부담금의 부담수준 및 납입 등)</li>
+          <li><strong>자동 판별:</strong> 상시근무자·방학중비근무자 모두 회계연도(3.1.~익년 2.말) 중도 채용·퇴직 여부를 자동 구분하여 지침 공식 적용</li>
         </ul>
       </div>
 
-      <div class="ex-subtitle" style="margin-top:0;">📌 DC(확정기여형) 퇴직연금이란?</div>
+      <div class="ex-subtitle" style="margin-top:0;">📌 월단위 임금 vs 연단위 임금 구분</div>
       <div class="ex-box">
-        회사가 근로자의 <strong>연간 임금총액의 1/12 이상</strong>을 매년 근로자의 개별 퇴직연금계좌에 부담금으로 적립하고,
-        근로자가 이를 직접 운용하여 퇴직 시 원금과 운용수익을 합산하여 지급받는 제도입니다.
+        <strong>① 월단위 임금 (연장·휴일·야간수당 포함)</strong><br>
+        기본급, 면허(자격)수당, 급식비, 교통보조비, 위험수당, 조리위생(위생관리)수당, 면허가산수당, 근속수당, 특수업무수당, 특별근무수당, 식생활지도수당, 특수교육지원수당, <strong>연장·휴일·야간근로수당</strong><br><br>
+        <strong>② 연단위 임금 (3종만 해당)</strong><br>
+        <strong>명절휴가비 + 정기상여금 + 당해연도 연차유급휴가 미사용수당</strong><br><br>
+        <span style="color:var(--danger); font-weight:700;">③ 산정 제외: 가족수당, 맞춤형복지비, 자기계발비</span>
       </div>
 
-      <div class="ex-subtitle" style="color:var(--danger);">※ 최종 퇴직연금 부담금 원단위 올림</div>
+      <div class="ex-subtitle">1) 상시전일근무자 산정 기준</div>
+      <div class="ex-box">
+        <strong>• 온연도(12개월) 근무:</strong> 연간 임금총액 × 1/12<br>
+        <strong>• 회계연도 중간 채용·퇴직 (지침 예시1):</strong><br>
+        (재직기간 월단위 임금총액 ÷ 근무개월수 + 연단위 임금총액 ÷ 12) × (근속개월수 ÷ 12)
+      </div>
+
+      <div class="ex-subtitle">2) 방학 중 비근무자 산정 기준</div>
+      <div class="ex-box">
+        <strong>• 표준연도 (지침 예시2, 12개월 재직):</strong><br>
+        (학기 중 8개월 임금총액 ÷ 8) + (연단위 임금총액 ÷ 12)<br><br>
+        <strong>• 회계연도 중간 채용·퇴직 (지침 예시3·4):</strong><br>
+        (해당 기간 학기 중 월단위 임금총액 ÷ 그 기간 학기 중 개월수 + 연단위 임금총액 ÷ 12) × (근속개월수 ÷ 12)<br>
+        <span style="font-size:0.86em; color:var(--ink-3);">※ 주의: 2026. 9. 1. 자 퇴직자의 경우 마지막 근무일은 2026. 8. 31.이므로 당해 회계연도 근속개월수는 6개월(3~8월), 학기 중 개월수는 4개월(3~6월)로 산정합니다.</span>
+      </div>
+
+      <div class="ex-subtitle">계속근로기간 포함 / 제외 기준</div>
+      <div class="ex-box">
+        <strong>• 포함:</strong> 육아휴직(자녀당 최초 1년, 셋째 이후 3년), 산재휴직, 가족돌봄휴직(연 90일), 출산전후휴가·연차·병가 등<br>
+        <strong>• 제외:</strong> 최초 1년 초과 육아휴직, 90일 초과 가족돌봄휴직, 업무 외 사고·질병휴직, 군복무 기간 등
+      </div>
+
+      <div class="ex-subtitle" style="color:var(--danger);">단수 처리 및 지연이자 (퇴직급여법 제20조)</div>
       <div class="ex-box" style="border-color:var(--danger-line); background-color:var(--danger-soft);">
-        최종 산출된 퇴직연금 부담금에서 원단위는 올림하여 적립합니다.<br>
-        <strong>(예시: 1,350,125원 → 1,350,130원)</strong>
-      </div>
-
-      <div class="ex-subtitle">"연단위 임금총액"의 정확한 구성</div>
-      <div class="ex-box" style="border-color:var(--brand-line); background-color:var(--brand-soft);">
-        방학중 비근무자 공식에서 "연단위 임금 총액의 1/12"에 들어가는 값은
-        <strong>명절휴가비 + 정기상여금 + 당해연도 연차미사용수당</strong> 세 항목의 합계만 해당합니다.
-      </div>
-
-      <div class="ex-subtitle">방학 중 비근무자 부담금 적립 기준</div>
-      <div class="ex-box">
-        <strong>2) 방학 중 비근무자 (기본 기준 / 표준연도)</strong>
-        <ul style="margin-top:8px; padding-left:18px;">
-          <li>학기 중 월: 예) 3,4,5,6,9,10,11,12월 (방학 중 월: 7,8,1,2월)</li>
-          <li style="margin-top:6px;">학기중 임금총액을 8개월로 나눈 금액에 연1회성 항목 총액의 1/12을 더한 금액을 적립</li>
-        </ul>
-      </div>
-      <div class="ex-box">
-        <strong>3) 방학 중 비근무자【회계연도 중간에 채용하는 경우】</strong>
-        <ul style="margin-top:8px; padding-left:18px;">
-          <li>채용 월부터 당해 회계연도 마지막 월(2월)까지의 학기중 임금총액을 그 기간의 학기중 개월수로 나눈 금액에 연1회성 항목 총액의 1/12을 더한 금액을, 근속 개월 수 ÷ 12 비율로 곱하여 적립</li>
-        </ul>
-      </div>
-      <div class="ex-box">
-        <strong>4) 방학 중 비근무자【회계연도 중간에 퇴직하는 경우】</strong>
-        <ul style="margin-top:8px; padding-left:18px;">
-          <li>당해 회계연도 3월부터 퇴직 월까지의 학기중 임금총액을 그 기간의 학기중 개월수로 나눈 금액에 연1회성 항목 총액의 1/12을 더한 금액을, 근속 개월 수 ÷ 12 비율로 곱하여 적립</li>
-        </ul>
-      </div>
-
-      <div class="ex-subtitle" style="color:var(--danger);">지연이자 적용 기준 (퇴직급여법 제20조)</div>
-      <div class="ex-box" style="border-color:var(--danger-line); background-color:var(--danger-soft);">
-        부담금을 정해진 기일 내에 납부하지 않은 경우 아래와 같이 지연이자가 발생합니다.
-        <ul style="margin-top:8px; padding-left:18px;">
-          <li><strong>납입 예정일 다음날 ~ 퇴직 후 14일 內:</strong> 연 10%</li>
-          <li><strong>퇴직 후 15일째 ~ 실제 납입일:</strong> 연 20%</li>
-        </ul>
-      </div>
-      <div style="margin-top:15px; font-size:0.9em; text-align:right;">
-        👉 지연이자 자동계산: <a href="https://www.nodong.kr/retirementPensionCal" target="_blank" style="color:var(--brand-ink); font-weight:700; text-decoration:underline;">노동OK 퇴직연금 계산기</a>
+        • <strong>원단위 올림:</strong> 최종 퇴직연금 부담금에서 원단위는 올림 처리 (예: 1,350,535.8원 → 1,350,540원)<br>
+        • <strong>지연이자율:</strong> 납입 예정일 다음날 ~ 퇴직 후 14일 이내 <strong>연 10%</strong> / 퇴직 후 15일째 ~ 실제 납입일 <strong>연 20%</strong>
       </div>
     </div>
   </div>
 </div>
 
 <div id="printSheet">
-  <div class="p-title">DC 퇴직금 산정서</div>
+  <div class="p-title">DC형 퇴직연금 부담금 산정서</div>
   <table class="p-table">
     <tr><th>성 명</th><td id="pf_name"></td><th>직 종</th><td id="pf_job"></td></tr>
-    <tr><th>퇴직금 산정기간</th><td id="pf_period"></td><th>일 수</th><td id="pf_periodDays"></td></tr>
-    <tr><th>고용형태</th><td id="pf_workType"></td><th>임금지급방법</th><td>월급여</td></tr>
+    <tr><th>산정대상 기간</th><td id="pf_period"></td><th>재직일수</th><td id="pf_periodDays"></td></tr>
+    <tr><th>근무형태</th><td id="pf_workType"></td><th>소정근로시간</th><td id="pf_workHours"></td></tr>
   </table>
 
   <table class="p-table p-year-table">
-    <thead><tr><th>산정기간</th><th>월정급여</th><th>비월정급여</th><th>해당연도 부담금</th></tr></thead>
+    <thead>
+      <tr>
+        <th>회계연도 산정기간</th>
+        <th>적용 구분 (인정개월)</th>
+        <th>월단위 임금총액</th>
+        <th>연단위 임금총액</th>
+        <th>해당연도 부담금</th>
+      </tr>
+    </thead>
     <tbody id="pf_yearBody"></tbody>
   </table>
 
   <div class="p-formula">
-    □ DC형 부담금 계산 방식:<br>
-    &nbsp;&nbsp;&nbsp;&nbsp;상시근무자: 그 기간 실제 임금총액(명절휴가비·정기상여금·연차미사용수당 포함) ÷ 12<br>
-    &nbsp;&nbsp;&nbsp;&nbsp;방학중 비근무자: [ 학기중 정기임금합계 ÷ 학기중월수 + (명절휴가비+정기상여금+연차미사용수당) ÷ 12 ] × (근속월수 ÷ 12)
+    <strong>□ 산정 근거: 충청남도교육청 교육공무직원 보수업무 등 처리지침 (2026. 3. 1. 적용)</strong><br>
+    &nbsp;&nbsp;• 상시전일근무자: 연간 임금총액 ÷ 12 (중도 입·퇴사: [월단위 임금 ÷ 근무개월수 + 연단위 임금 ÷ 12] × 근속개월수 ÷ 12)<br>
+    &nbsp;&nbsp;• 방학 중 비근무자: [학기 중 월단위 임금 ÷ 학기 중 개월수 + 연단위 임금 ÷ 12] × (근속개월수 ÷ 12)<br>
+    &nbsp;&nbsp;※ 연단위 임금: 명절휴가비 + 정기상여금 + 당해연도 연차미사용수당 (원단위 올림 적용)
   </div>
 
   <table class="p-table p-final">
-    <tr><th>퇴직금 총액</th><th>기적립 퇴직금</th><th>금회 적립 퇴직금</th></tr>
+    <tr><th>퇴직연금 부담금 총액</th><th>기적립 부담금</th><th>금회 적립 부담금</th></tr>
     <tr><td id="pf_total"></td><td id="pf_prev"></td><td class="hl" id="pf_final"></td></tr>
   </table>
 </div>
@@ -346,39 +361,72 @@ function parseNum(val){
   let parsed = parseInt(String(val).replace(/[^0-9-]/g,''),10);
   return isNaN(parsed)?0:parsed;
 }
+function parseFloatSafe(val, fallback){
+  let n = parseFloat(val);
+  return (isNaN(n) || n < 0) ? fallback : n;
+}
+function parseLocalDate(isoStr){
+  if(!isoStr) return null;
+  const parts = isoStr.split('-').map(Number);
+  if(parts.length!==3) return null;
+  return new Date(parts[0], parts[1]-1, parts[2]);
+}
+function toIso(d){
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
 
-// 추가: type="date" 입력창의 연도 칸이 브라우저 특성상 6자리까지 입력되는 것을 방지
 function clampDateYear(input){
   if(!input.value) return;
   const parts = input.value.split('-');
   if(parts.length !== 3) return;
-
   let [y, m, d] = parts;
-
-  if(y.length > 4){
-    y = y.slice(-4);
-  }
-
+  if(y.length > 4) y = y.slice(-4);
   let yearNum = parseInt(y, 10);
   const minYear = input.min ? parseInt(input.min.split('-')[0], 10) : 1900;
   const maxYear = input.max ? parseInt(input.max.split('-')[0], 10) : 2100;
-
   if(yearNum < minYear) yearNum = minYear;
   if(yearNum > maxYear) yearNum = maxYear;
+  const fixedValue = String(yearNum).padStart(4, '0') + '-' + m + '-' + d;
+  if(fixedValue !== input.value) input.value = fixedValue;
+}
 
-  const fixedY = String(yearNum).padStart(4, '0');
-  const fixedValue = fixedY + '-' + m + '-' + d;
-
-  if(fixedValue !== input.value){
-    input.value = fixedValue;
+function checkRetireDateNotice(){
+  const sStr = document.getElementById('startDate').value;
+  const eStr = document.getElementById('endDate').value;
+  const banner = document.getElementById('dateNoticeBanner');
+  let msgs = [];
+  if(eStr){
+    const ed = parseLocalDate(eStr);
+    if(ed && ed.getDate() === 1){
+      const prevLast = new Date(ed.getFullYear(), ed.getMonth(), 0);
+      msgs.push('⚠️ 산정 종료일이 매월 1일(' + eStr + ')로 입력되었습니다. 인사발령상 "' + (ed.getMonth()+1) + '월 1일 자 퇴직"인 경우 실제 마지막 근무일은 전월 말일(' + toIso(prevLast) + ')이므로 종료일을 ' + toIso(prevLast) + '로 입력해야 해당 월이 과다 산입되지 않습니다. (지침 예시4 참조)');
+    } else if(ed){
+      const monthLast = new Date(ed.getFullYear(), ed.getMonth()+1, 0).getDate();
+      if(ed.getDate() !== monthLast){
+        msgs.push('ℹ️ 산정 종료일이 월중(' + eStr + ')입니다. 해당 월이 달력상 1개월로 포함되므로, 일할 계산이 필요한 경우 아래 표의 [근속/근무 개월 수] 입력칸에서 소수점 등으로 조정하세요.');
+      }
+    }
+  }
+  if(sStr){
+    const sd = parseLocalDate(sStr);
+    if(sd && sd.getDate() !== 1){
+      msgs.push('ℹ️ 입사일이 월중(' + sStr + ')입니다. 첫 달 일할 조정이 필요한 경우 아래 표의 [근속/근무 개월 수] 입력칸에서 조정 가능합니다.');
+    }
+  }
+  if(msgs.length > 0){
+    banner.innerHTML = msgs.join('<br>');
+    banner.style.display = 'block';
+  } else {
+    banner.style.display = 'none';
   }
 }
 
 function formatMoneyInput(input){
-  let val = input.value.replace(/,/g,'');
-  if(!isNaN(val) && val!==''){ input.value = Number(val).toLocaleString(); }
-  else{ input.value = val.replace(/[^0-9]/g,''); }
+  let raw = input.value.replace(/[^0-9]/g,'');
+  if(raw !== ''){ input.value = Number(raw).toLocaleString(); }
+  else{ input.value = ''; }
 }
+
 function buildVacationMonthGrid(){
   const grid = document.getElementById('vmGrid');
   if(grid.childElementCount>0) return;
@@ -402,431 +450,621 @@ function getVacationMonthsSet(){
   document.querySelectorAll('.vac-month-chk:checked').forEach(chk=>set.add(parseInt(chk.value,10)));
   return set;
 }
-function countSemesterMonths(start,end,vacSet){
-  let s = start.getFullYear()*12+start.getMonth();
-  let e = end.getFullYear()*12+end.getMonth();
-  let semester=0, total=0;
-  for(let m=s;m<=e;m++){
-    let monthNum = ((m%12)+12)%12+1;
+function countMonthsInfo(start, end, vacSet){
+  let s = start.getFullYear()*12 + start.getMonth();
+  let e = end.getFullYear()*12 + end.getMonth();
+  let semester = 0, total = 0;
+  for(let m=s; m<=e; m++){
+    let monthNum = ((m%12)+12)%12 + 1;
     total++;
     if(!vacSet.has(monthNum)) semester++;
   }
   return {total, semester};
 }
-function toIso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+
+// 원단위(1의 자리) 올림 함수: 1,350,535.8 -> 1,350,540 / 3,349,920.0 -> 3,349,920
+function ceilToTenWon(amount){
+  if(amount <= 0) return 0;
+  // 부동소수점 미세 오차 방지 (예: 3349920.0000000005 방지)
+  const clean = Math.round(amount * 10000) / 10000;
+  return Math.ceil(clean / 10) * 10;
+}
 
 function generatePeriods(){
   const startStr = document.getElementById('startDate').value;
   const endStr = document.getElementById('endDate').value;
   const wType = document.getElementById('workerType').value;
-  if(!startStr||!endStr){ alert('입사일과 퇴직금 산정 종료일을 입력해주세요.'); return; }
-  let startDate = new Date(startStr);
-  let endDate = new Date(endStr);
-  if(startDate>=endDate){ alert('퇴직금 산정 종료일이 입사일보다 이후여야 합니다.'); return; }
+  if(!startStr || !endStr){ alert('입사일과 산정 종료일을 입력해주세요.'); return; }
+  let startDate = parseLocalDate(startStr);
+  let endDate = parseLocalDate(endStr);
+  if(startDate > endDate){ alert('산정 종료일이 입사일보다 이후여야 합니다.'); return; }
 
+  document.getElementById('uploadLogBox').style.display = 'none';
   const tbody = document.getElementById('tbody-wage');
-  tbody.innerHTML='';
+  tbody.innerHTML = '';
   const vacSet = wType==='vacation' ? getVacationMonthsSet() : new Set();
-  let currentStart = new Date(startDate);
-  while(currentStart<=endDate){
+
+  let currentStart = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
+  while(currentStart <= endDate){
     let startYear = currentStart.getFullYear();
-    let startMonth = currentStart.getMonth()+1;
-    let targetFebYear = startMonth<=2 ? startYear : startYear+1;
-    let targetFebLastDate = new Date(targetFebYear,2,0);
-    let currentEnd = new Date(targetFebLastDate);
-    if(currentEnd>endDate) currentEnd = new Date(endDate);
-    let isMidHire = !(currentStart.getMonth()===2 && currentStart.getDate()===1);
-    let isMidRetire = currentEnd.getTime() !== targetFebLastDate.getTime();
-    let periodCase = (isMidHire||isMidRetire) ? 'partial':'standard';
-    let sStr = currentStart.getFullYear()+'-'+String(currentStart.getMonth()+1).padStart(2,'0')+'-'+String(currentStart.getDate()).padStart(2,'0');
-    let eStr = currentEnd.getFullYear()+'-'+String(currentEnd.getMonth()+1).padStart(2,'0')+'-'+String(currentEnd.getDate()).padStart(2,'0');
-    let periodLabel = sStr+' ~ '+eStr;
+    let startMonth = currentStart.getMonth() + 1;
+    let targetFebYear = startMonth <= 2 ? startYear : startYear + 1;
+    let targetFebLastDate = new Date(targetFebYear, 2, 0); // 해당 회계연도 2월 말일
+    let currentEnd = new Date(targetFebLastDate.getFullYear(), targetFebLastDate.getMonth(), targetFebLastDate.getDate());
+    if(currentEnd > endDate){
+      currentEnd = new Date(endDate.getFullYear(), endDate.getMonth(), endDate.getDate());
+    }
+
+    let isMidHire = !(currentStart.getMonth() === 2 && currentStart.getDate() === 1);
+    let isMidRetire = !(currentEnd.getFullYear() === targetFebLastDate.getFullYear() &&
+                        currentEnd.getMonth() === targetFebLastDate.getMonth() &&
+                        currentEnd.getDate() === targetFebLastDate.getDate());
+    let periodCase = (isMidHire || isMidRetire) ? 'partial' : 'standard';
+
+    let periodLabel = toIso(currentStart) + ' ~ ' + toIso(currentEnd);
+    let mInfo = countMonthsInfo(currentStart, currentEnd, vacSet);
+    let caseLabel = periodCase === 'standard'
+      ? '표준연도 (12개월)'
+      : (isMidHire && isMidRetire ? '중도채용·퇴직' : (isMidHire ? '회계연도 중 채용' : '회계연도 중 퇴직'));
+    let caseClass = periodCase === 'standard' ? 'standard' : 'partial';
+
     const tr = document.createElement('tr');
+    tr.dataset.rowType = wType;
+    tr.dataset.caseType = periodCase;
     tr.dataset.startIso = toIso(currentStart);
     tr.dataset.endIso = toIso(currentEnd);
     tr.dataset.periodLabel = periodLabel;
 
-    if(wType==='vacation'){
-      let res = countSemesterMonths(currentStart,currentEnd,vacSet);
-      let semester = res.semester, total = res.total;
-      let caseLabel = periodCase==='standard' ? '표준연도' : (isMidHire? '중도채용':'중도퇴직');
-      let caseClass = periodCase==='standard' ? 'standard':'partial';
-      tr.dataset.caseType = periodCase;
-      tr.dataset.semesterMonths = semester;
-      tr.dataset.serviceMonths = total;
+    if(wType === 'vacation'){
       tr.innerHTML =
-        '<td><input type="text" value="'+periodLabel+'" style="text-align:center;border:1px dashed var(--line);font-size:0.85em" readonly>'+
-        '<div class="case-badge '+caseClass+'">'+caseLabel+' (학기중'+semester+'개월/근속'+total+'개월)</div></td>'+
-        '<td><div class="vac-cell-inner">'+
-        '<div><label>학기중 임금합계(월정급여)</label><input type="text" class="semester-wage-val" placeholder="0" oninput="calcVacationRow(this)"></div>'+
-        '<div><label>연1회성 항목합계(비월정급여)</label><input type="text" class="annual-wage-val" placeholder="0" oninput="calcVacationRow(this)"></div>'+
-        '</div></td>'+
-        '<td class="row-dc-amt">0</td>'+
+        '<td>' +
+          '<input type="text" class="period-label-input" value="'+periodLabel+'" style="text-align:center;border:1px dashed var(--line);font-size:0.86em" readonly>' +
+          '<div class="case-badge '+caseClass+'">'+caseLabel+'</div>' +
+          '<div class="month-edit-box">' +
+            '<span>학기중</span><input type="number" step="0.01" min="0" max="12" class="sem-months-input" value="'+mInfo.semester+'" oninput="recalcRow(this)"><span>개월 /</span>' +
+            '<span>근속</span><input type="number" step="0.01" min="0" max="12" class="svc-months-input" value="'+mInfo.total+'" oninput="recalcRow(this)"><span>개월</span>' +
+          '</div>' +
+        '</td>' +
+        '<td><div class="vac-cell-inner">' +
+          '<div><label>학기 중 월단위 임금총액 (방학월 제외)</label><input type="text" class="monthly-wage-val" placeholder="0" oninput="formatMoneyInput(this); recalcRow(this)"></div>' +
+          '<div><label>연단위 임금총액 (명절비+정기상여+연차수당)</label><input type="text" class="annual-wage-val" placeholder="0" oninput="formatMoneyInput(this); recalcRow(this)"></div>' +
+        '</div></td>' +
+        '<td class="row-dc-amt"><span class="dc-val">0</span><div class="formula-preview"></div></td>' +
         '<td><button class="btn-delete" onclick="deleteRow(this)">삭제</button></td>';
     } else {
       tr.innerHTML =
-        '<td><input type="text" value="'+periodLabel+'" style="text-align:center;border:1px dashed var(--line);font-size:0.85em" readonly></td>'+
-        '<td><div class="vac-cell-inner">'+
-        '<div><label>월정급여 합계</label><input type="text" class="monthly-wage-val" placeholder="0" oninput="calcRegularRow(this)"></div>'+
-        '<div><label>비월정급여 합계 (명절비·상여금·연차수당)</label><input type="text" class="irregular-wage-val" placeholder="0" oninput="calcRegularRow(this)"></div>'+
-        '</div></td>'+
-        '<td class="row-dc-amt">0</td>'+
+        '<td>' +
+          '<input type="text" class="period-label-input" value="'+periodLabel+'" style="text-align:center;border:1px dashed var(--line);font-size:0.86em" readonly>' +
+          '<div class="case-badge '+caseClass+'">'+caseLabel+'</div>' +
+          '<div class="month-edit-box">' +
+            '<span>근무</span><input type="number" step="0.01" min="0" max="12" class="work-months-input" value="'+mInfo.total+'" oninput="recalcRow(this)"><span>개월 /</span>' +
+            '<span>근속</span><input type="number" step="0.01" min="0" max="12" class="svc-months-input" value="'+mInfo.total+'" oninput="recalcRow(this)"><span>개월</span>' +
+          '</div>' +
+        '</td>' +
+        '<td><div class="vac-cell-inner">' +
+          '<div><label>월단위 임금총액 (연장·휴일·야간수당 포함)</label><input type="text" class="monthly-wage-val" placeholder="0" oninput="formatMoneyInput(this); recalcRow(this)"></div>' +
+          '<div><label>연단위 임금총액 (명절비+정기상여+연차수당)</label><input type="text" class="annual-wage-val" placeholder="0" oninput="formatMoneyInput(this); recalcRow(this)"></div>' +
+        '</div></td>' +
+        '<td class="row-dc-amt"><span class="dc-val">0</span><div class="formula-preview"></div></td>' +
         '<td><button class="btn-delete" onclick="deleteRow(this)">삭제</button></td>';
     }
+
     tbody.appendChild(tr);
-    currentStart = new Date(currentEnd);
-    currentStart.setDate(currentStart.getDate()+1);
+    currentStart = new Date(currentEnd.getFullYear(), currentEnd.getMonth(), currentEnd.getDate() + 1);
   }
   updateTableTotal();
-  document.getElementById('wageSection').style.display='block';
+  document.getElementById('wageSection').style.display = 'block';
 }
 
-function addCustomRow(periodStr, monthlyWage, irregularWage){
-  periodStr = periodStr || '사용자 입력 (예: 2024-03-01 ~ 2025-02-28)';
+function addCustomRow(periodStr, monthlyWage, annualWage){
+  const wType = document.getElementById('workerType').value;
+  const vacSet = wType==='vacation' ? getVacationMonthsSet() : new Set();
+  const defaultSem = 12 - vacSet.size;
+  periodStr = periodStr || '2026-03-01 ~ 2027-02-28';
   monthlyWage = monthlyWage || '';
-  irregularWage = irregularWage || '';
+  annualWage = annualWage || '';
+
   const tbody = document.getElementById('tbody-wage');
   const tr = document.createElement('tr');
+  tr.dataset.rowType = wType;
+  tr.dataset.caseType = 'custom';
   tr.dataset.periodLabel = periodStr;
-  tr.innerHTML =
-    '<td><input type="text" value="'+periodStr+'" style="text-align:center;border:1px dashed var(--line);background-color:var(--canvas);font-size:0.9em"></td>'+
-    '<td><div class="vac-cell-inner">'+
-    '<div><label>월정급여 합계</label><input type="text" class="monthly-wage-val" value="'+monthlyWage+'" placeholder="0" oninput="calcRegularRow(this)"></div>'+
-    '<div><label>비월정급여 합계</label><input type="text" class="irregular-wage-val" value="'+irregularWage+'" placeholder="0" oninput="calcRegularRow(this)"></div>'+
-    '</div></td>'+
-    '<td class="row-dc-amt">0</td>'+
-    '<td><button class="btn-delete" onclick="deleteRow(this)">삭제</button></td>';
+
+  if(wType === 'vacation'){
+    tr.innerHTML =
+      '<td>' +
+        '<input type="text" class="period-label-input" value="'+periodStr+'" oninput="this.closest(\'tr\').dataset.periodLabel=this.value" style="text-align:center;border:1px dashed var(--line);background-color:var(--canvas);font-size:0.86em">' +
+        '<div class="month-edit-box">' +
+          '<span>학기중</span><input type="number" step="0.01" min="0" max="12" class="sem-months-input" value="'+defaultSem+'" oninput="recalcRow(this)"><span>개월 /</span>' +
+          '<span>근속</span><input type="number" step="0.01" min="0" max="12" class="svc-months-input" value="12" oninput="recalcRow(this)"><span>개월</span>' +
+        '</div>' +
+      '</td>' +
+      '<td><div class="vac-cell-inner">' +
+        '<div><label>학기 중 월단위 임금총액</label><input type="text" class="monthly-wage-val" value="'+monthlyWage+'" placeholder="0" oninput="formatMoneyInput(this); recalcRow(this)"></div>' +
+        '<div><label>연단위 임금총액</label><input type="text" class="annual-wage-val" value="'+annualWage+'" placeholder="0" oninput="formatMoneyInput(this); recalcRow(this)"></div>' +
+      '</div></td>' +
+      '<td class="row-dc-amt"><span class="dc-val">0</span><div class="formula-preview"></div></td>' +
+      '<td><button class="btn-delete" onclick="deleteRow(this)">삭제</button></td>';
+  } else {
+    tr.innerHTML =
+      '<td>' +
+        '<input type="text" class="period-label-input" value="'+periodStr+'" oninput="this.closest(\'tr\').dataset.periodLabel=this.value" style="text-align:center;border:1px dashed var(--line);background-color:var(--canvas);font-size:0.86em">' +
+        '<div class="month-edit-box">' +
+          '<span>근무</span><input type="number" step="0.01" min="0" max="12" class="work-months-input" value="12" oninput="recalcRow(this)"><span>개월 /</span>' +
+          '<span>근속</span><input type="number" step="0.01" min="0" max="12" class="svc-months-input" value="12" oninput="recalcRow(this)"><span>개월</span>' +
+        '</div>' +
+      '</td>' +
+      '<td><div class="vac-cell-inner">' +
+        '<div><label>월단위 임금총액</label><input type="text" class="monthly-wage-val" value="'+monthlyWage+'" placeholder="0" oninput="formatMoneyInput(this); recalcRow(this)"></div>' +
+        '<div><label>연단위 임금총액</label><input type="text" class="annual-wage-val" value="'+annualWage+'" placeholder="0" oninput="formatMoneyInput(this); recalcRow(this)"></div>' +
+      '</div></td>' +
+      '<td class="row-dc-amt"><span class="dc-val">0</span><div class="formula-preview"></div></td>' +
+      '<td><button class="btn-delete" onclick="deleteRow(this)">삭제</button></td>';
+  }
   tbody.appendChild(tr);
-  if(monthlyWage||irregularWage){ calcRegularRow(tr.querySelector('.monthly-wage-val')); }
+  if(monthlyWage || annualWage){ recalcRow(tr.querySelector('.monthly-wage-val')); }
   return tr;
 }
 
-function calcRegularRow(input){
+function recalcRow(el){
   try{
-    formatMoneyInput(input);
-    let tr = input.closest('tr');
-    let monthly = parseNum(tr.querySelector('.monthly-wage-val').value);
-    let irregular = parseNum(tr.querySelector('.irregular-wage-val').value);
-    let dcAmount = Math.ceil((monthly+irregular)/12/10)*10;
-    if(monthly===0 && irregular===0) dcAmount=0;
-    tr.querySelector('.row-dc-amt').innerText = dcAmount.toLocaleString();
-    updateTableTotal();
-  }catch(e){ console.error(e); }
-}
-function calcVacationRow(input){
-  try{
-    formatMoneyInput(input);
-    let tr = input.closest('tr');
-    let semesterWage = parseNum(tr.querySelector('.semester-wage-val').value);
-    let annualLump = parseNum(tr.querySelector('.annual-wage-val').value);
-    let semesterMonths = parseInt(tr.dataset.semesterMonths||0,10);
-    let serviceMonths = parseInt(tr.dataset.serviceMonths||0,10);
-    if(semesterMonths===0 || (semesterWage===0 && annualLump===0)){
-      tr.querySelector('.row-dc-amt').innerText='0'; updateTableTotal(); return;
+    const tr = el.closest('tr');
+    const rowType = tr.dataset.rowType || 'regular';
+    const monthly = parseNum(tr.querySelector('.monthly-wage-val').value);
+    const annual = parseNum(tr.querySelector('.annual-wage-val').value);
+    const svcMonths = parseFloatSafe(tr.querySelector('.svc-months-input').value, 0);
+    const dcSpan = tr.querySelector('.dc-val');
+    const previewEl = tr.querySelector('.formula-preview');
+
+    if((monthly === 0 && annual === 0) || svcMonths <= 0){
+      dcSpan.innerText = '0';
+      previewEl.innerText = '';
+      updateTableTotal();
+      return;
     }
-    let baseAmount = semesterWage/semesterMonths + annualLump/12;
-    let finalAmount = baseAmount * (serviceMonths/12);
-    let dcAmount = Math.ceil(finalAmount/10)*10;
-    tr.querySelector('.row-dc-amt').innerText = dcAmount.toLocaleString();
+
+    let rawAmount = 0;
+    let formulaText = '';
+
+    if(rowType === 'vacation'){
+      const semMonths = parseFloatSafe(tr.querySelector('.sem-months-input').value, 0);
+      const semAvg = semMonths > 0 ? (monthly / semMonths) : 0;
+      const annAvg = annual / 12;
+      rawAmount = (semAvg + annAvg) * (svcMonths / 12);
+      if(svcMonths === 12){
+        formulaText = '(' + monthly.toLocaleString() + '÷' + semMonths + ' + ' + annual.toLocaleString() + '÷12)';
+      } else {
+        formulaText = '(' + monthly.toLocaleString() + '÷' + semMonths + ' + ' + annual.toLocaleString() + '÷12) × ' + svcMonths + '÷12';
+      }
+    } else {
+      // 충남교육청 지침 32~33쪽:
+      // 12개월 표준근무 시: (월단위 + 연단위) / 12
+      // 회계연도 중간 채용/퇴직 시 (<예시1>): (월단위 / 근무개월수 + 연단위 / 12) * (근속개월수 / 12)
+      const workMonths = parseFloatSafe(tr.querySelector('.work-months-input').value, 0);
+      if(workMonths === 12 && svcMonths === 12){
+        rawAmount = (monthly + annual) / 12;
+        formulaText = '(' + monthly.toLocaleString() + ' + ' + annual.toLocaleString() + ') ÷ 12';
+      } else {
+        const workAvg = workMonths > 0 ? (monthly / workMonths) : 0;
+        const annAvg = annual / 12;
+        rawAmount = (workAvg + annAvg) * (svcMonths / 12);
+        formulaText = '(' + monthly.toLocaleString() + '÷' + workMonths + ' + ' + annual.toLocaleString() + '÷12) × ' + svcMonths + '÷12';
+      }
+    }
+
+    const dcAmount = ceilToTenWon(rawAmount);
+    dcSpan.innerText = dcAmount.toLocaleString();
+    previewEl.innerText = formulaText;
     updateTableTotal();
   }catch(e){ console.error(e); }
 }
+
 function updateTableTotal(){
-  let totalDC=0;
+  let totalDC = 0;
   document.querySelectorAll('#tbody-wage tr').forEach(tr=>{
-    let dcCell = tr.querySelector('.row-dc-amt');
-    if(dcCell) totalDC += parseNum(dcCell.innerText);
+    let dcSpan = tr.querySelector('.dc-val');
+    if(dcSpan) totalDC += parseNum(dcSpan.innerText);
   });
   document.getElementById('wage-sum-total').innerText = totalDC.toLocaleString();
 }
-function deleteRow(btn){ btn.closest('tr').remove(); updateTableTotal(); }
 
-/* ---------- Excel(NEIS) 업로드 자동 파싱 ---------- */
-function inferYearForMonth(month){
-  const s = document.getElementById('startDate').value;
-  const e = document.getElementById('endDate').value;
-  let baseYear = new Date().getFullYear();
-  if(s){ baseYear = new Date(s).getFullYear(); }
-  else if(e){ baseYear = new Date(e).getFullYear(); }
-  return month<=2 ? baseYear+1 : baseYear;
+function deleteRow(btn){
+  btn.closest('tr').remove();
+  updateTableTotal();
 }
-function findMatchingRow(fileStart, fileEnd){
-  let rows = Array.from(document.querySelectorAll('#tbody-wage tr'));
-  let fileStartYM = fileStart.getFullYear()*12+fileStart.getMonth();
-  let fileEndYM = fileEnd.getFullYear()*12+fileEnd.getMonth();
-  for(let tr of rows){
-    if(!tr.dataset.startIso || !tr.dataset.endIso) continue;
-    let rs = new Date(tr.dataset.startIso), re = new Date(tr.dataset.endIso);
-    let rsYM = rs.getFullYear()*12+rs.getMonth(), reYM = re.getFullYear()*12+re.getMonth();
-    if(rsYM<=fileStartYM && reYM>=fileEndYM) return tr;
-  }
-  for(let tr of rows){
-    if(!tr.dataset.startIso || !tr.dataset.endIso) continue;
-    let rs = new Date(tr.dataset.startIso), re = new Date(tr.dataset.endIso);
-    if(rs<=fileEnd && re>=fileStart) return tr;
-  }
-  return null;
-}
-function applyExcelDataToRow(tr, agg){
-  let semInput = tr.querySelector('.semester-wage-val');
-  let annInput = tr.querySelector('.annual-wage-val');
-  if(semInput && annInput){
-    semInput.value = agg.semesterRegularWage.toLocaleString();
-    annInput.value = agg.annualLumpSum.toLocaleString();
-    calcVacationRow(annInput);
-  } else {
-    let wageInput = tr.querySelector('.monthly-wage-val');
-    let irrInput = tr.querySelector('.irregular-wage-val');
-    if(wageInput && irrInput){
-      wageInput.value = agg.annualRegularAll.toLocaleString();
-      irrInput.value = agg.annualLumpSum.toLocaleString();
-      calcRegularRow(wageInput);
+
+/* ---------- Excel(NEIS) 업로드 자동 파싱 (다년도 연도 인식 개선) ---------- */
+function detectFiscalYearFromSheet(jsonData, fileName){
+  // 1순위: 파일명에서 4자리 연도 추출 (예: "2025학년도_급여대장.xlsx")
+  const fnMatch = fileName.match(/(20\d{2})/);
+  if(fnMatch) return parseInt(fnMatch[1], 10);
+
+  // 2순위: 시트 상단 20행 이내 텍스트에서 "202X학년도" 또는 "202X년" 추출
+  for(let i=0; i<Math.min(20, jsonData.length); i++){
+    if(!jsonData[i]) continue;
+    for(let j=0; j<jsonData[i].length; j++){
+      const cell = jsonData[i][j];
+      if(cell === undefined || cell === null) continue;
+      const s = String(cell);
+      const m = s.match(/(20\d{2})\s*(?:학년도|회계연도|년)/) || s.match(/(20\d{2})/);
+      if(m) return parseInt(m[1], 10);
     }
   }
+
+  // 3순위: 화면 입력 입사일 연도
+  const sVal = document.getElementById('startDate').value;
+  if(sVal) return parseLocalDate(sVal).getFullYear();
+  return new Date().getFullYear();
 }
+
+function findMatchingRow(fileStart, fileEnd){
+  const rows = Array.from(document.querySelectorAll('#tbody-wage tr'));
+  const fileStartYM = fileStart.getFullYear()*12 + fileStart.getMonth();
+  const fileEndYM = fileEnd.getFullYear()*12 + fileEnd.getMonth();
+
+  let bestRow = null;
+  let bestOverlap = 0;
+
+  for(let tr of rows){
+    if(!tr.dataset.startIso || !tr.dataset.endIso) continue;
+    const rs = parseLocalDate(tr.dataset.startIso);
+    const re = parseLocalDate(tr.dataset.endIso);
+    const rsYM = rs.getFullYear()*12 + rs.getMonth();
+    const reYM = re.getFullYear()*12 + re.getMonth();
+    const overlapStart = Math.max(fileStartYM, rsYM);
+    const overlapEnd = Math.min(fileEndYM, reYM);
+    const overlap = overlapEnd - overlapStart + 1;
+    if(overlap > bestOverlap){
+      bestOverlap = overlap;
+      bestRow = tr;
+    }
+  }
+  return bestOverlap > 0 ? bestRow : null;
+}
+
+function applyExcelDataToRow(tr, agg){
+  const mInput = tr.querySelector('.monthly-wage-val');
+  const aInput = tr.querySelector('.annual-wage-val');
+  if(!mInput || !aInput) return;
+
+  if(tr.dataset.rowType === 'vacation'){
+    mInput.value = agg.semesterRegularWage.toLocaleString();
+    aInput.value = agg.annualLumpSum.toLocaleString();
+  } else {
+    mInput.value = agg.annualRegularAll.toLocaleString();
+    aInput.value = agg.annualLumpSum.toLocaleString();
+  }
+  recalcRow(mInput);
+}
+
 async function handleExcelUpload(event){
   const files = event.target.files;
-  if(!files || files.length===0) return;
+  if(!files || files.length === 0) return;
   const wType = document.getElementById('workerType').value;
-  const vacSet = wType==='vacation' ? getVacationMonthsSet() : new Set();
-  document.getElementById('wageSection').style.display='block';
+  const vacSet = wType === 'vacation' ? getVacationMonthsSet() : new Set();
+  document.getElementById('wageSection').style.display = 'block';
 
-  for(let i=0;i<files.length;i++){
+  const logs = [];
+
+  for(let i=0; i<files.length; i++){
     const file = files[i];
     try{
       const data = await readFileAsync(file);
-      const workbook = XLSX.read(data,{type:'array'});
+      const workbook = XLSX.read(data, {type:'array'});
       const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-      const jsonData = XLSX.utils.sheet_to_json(firstSheet,{header:1});
+      const jsonData = XLSX.utils.sheet_to_json(firstSheet, {header:1});
       const raw = parseNeisExcelRaw(jsonData, file.name);
-      if(!raw) continue;
-      let matchedRow = findMatchingRow(raw.fileMinDate, raw.fileMaxDate);
+      if(!raw){
+        logs.push('❌ [' + file.name + '] 월별 헤더 또는 합계 행을 찾을 수 없습니다.');
+        continue;
+      }
+
+      const matchedRow = findMatchingRow(raw.fileMinDate, raw.fileMaxDate);
       let rangeStart = raw.fileMinDate, rangeEnd = raw.fileMaxDate;
       if(matchedRow){
-        rangeStart = new Date(matchedRow.dataset.startIso);
-        rangeEnd = new Date(matchedRow.dataset.endIso);
+        rangeStart = parseLocalDate(matchedRow.dataset.startIso);
+        rangeEnd = parseLocalDate(matchedRow.dataset.endIso);
       }
       const agg = computeAggregateForRange(raw, vacSet, rangeStart, rangeEnd);
-      if(raw.crossCheckWarning) console.warn(file.name, raw.crossCheckWarning);
-      if(matchedRow){ applyExcelDataToRow(matchedRow, agg); }
-      else if(wType!=='vacation'){ addCustomRow(raw.yearStr, agg.annualRegularAll.toLocaleString(), agg.annualLumpSum.toLocaleString()); }
-    }catch(err){ console.error('엑셀 처리 오류', err); }
+
+      if(matchedRow){
+        applyExcelDataToRow(matchedRow, agg);
+        logs.push('✅ [' + file.name + '] → 산정기간 (' + matchedRow.dataset.periodLabel + ') 반영 완료' +
+          (agg.excludedAll > 0 ? ' / 제외항목 공제: ' + agg.excludedAll.toLocaleString() + '원' : '') +
+          (raw.crossCheckWarning ? ' (주의: ' + raw.crossCheckWarning + ')' : ''));
+      } else {
+        const newLabel = toIso(raw.fileMinDate) + ' ~ ' + toIso(raw.fileMaxDate);
+        const monthlyVal = wType === 'vacation' ? agg.semesterRegularWage.toLocaleString() : agg.annualRegularAll.toLocaleString();
+        addCustomRow(newLabel, monthlyVal, agg.annualLumpSum.toLocaleString());
+        logs.push('➕ [' + file.name + '] 일치하는 기존 기간이 없어 새 행(' + newLabel + ')으로 추가했습니다.');
+      }
+    }catch(err){
+      console.error('엑셀 처리 오류', err);
+      logs.push('❌ [' + file.name + '] 파일 읽기 중 오류가 발생했습니다.');
+    }
   }
-  event.target.value='';
+
+  const logBox = document.getElementById('uploadLogBox');
+  if(logs.length > 0){
+    logBox.innerHTML = logs.join('<br>');
+    logBox.style.display = 'block';
+  }
+  event.target.value = '';
 }
+
 function readFileAsync(file){
   return new Promise((resolve,reject)=>{
     const reader = new FileReader();
-    reader.onload = e=>resolve(new Uint8Array(e.target.result));
-    reader.onerror = e=>reject(e);
+    reader.onload = e => resolve(new Uint8Array(e.target.result));
+    reader.onerror = e => reject(e);
     reader.readAsArrayBuffer(file);
   });
 }
+
+// 충남교육청 지침 기준 연단위 임금 (3종): 명절휴가비, 정기상여금, 당해연도 연차미사용수당
 function isAnnualLumpItem(nameStr){
   if(!nameStr) return false;
-  if(nameStr.includes('명절') || nameStr.includes('상여') || nameStr.includes('연차')) return true;
-  return false;
+  const s = nameStr.replace(/\s+/g,'');
+  return s.includes('명절') || s.includes('정기상여') || s.includes('상여금') || s.includes('연차');
 }
+
+// 충남교육청 지침 기준 제외 항목: 가족수당, 맞춤형복지비, 자기계발비
 function isExcludedItem(nameStr){
   if(!nameStr) return false;
-  return nameStr.includes('가족') || nameStr.includes('복지') || nameStr.includes('자기계발');
+  const s = nameStr.replace(/\s+/g,'');
+  return s.includes('가족수당') || s.includes('가족') || s.includes('맞춤형복지') || s.includes('복지비') || s.includes('자기계발');
 }
+
 function parseNeisExcelRaw(jsonData, fileName){
-  const monthRegex = /(?:(\d{4})[.\-\/년]\s*)?(\d{1,2})\s*월?/;
-  let colMap={}, totalColIndex=-1, headerRowIdx=-1;
-  for(let i=0;i<jsonData.length;i++){
-    let row = jsonData[i];
+  // "2026.03", "2026년 3월", "3월" 등 엄격 매칭 (일반 숫자 오인식 방지)
+  const explicitYMRegex = /^(20\d{2})[.\-\/년]\s*(\d{1,2})\s*월?$/;
+  const monthOnlyRegex = /^(\d{1,2})\s*월$/;
+  const baseFiscalYear = detectFiscalYearFromSheet(jsonData, fileName);
+
+  let colMap = {}, totalColIndex = -1, headerRowIdx = -1;
+  for(let i=0; i<jsonData.length; i++){
+    const row = jsonData[i];
     if(!row) continue;
-    let tempMap={}, tempTotalIdx=-1, matches=0;
-    for(let j=0;j<row.length;j++){
-      let cell = row[j];
-      if(cell===undefined||cell===null) continue;
-      let cellStr = String(cell).trim();
-      let m = cellStr.match(monthRegex);
-      if(m){
-        let mo = parseInt(m[2],10);
-        if(mo>=1 && mo<=12){
-          let yr = m[1] ? parseInt(m[1],10) : inferYearForMonth(mo);
-          tempMap[j]={year:yr, month:mo};
+    let tempMap = {}, tempTotalIdx = -1, matches = 0;
+    for(let j=0; j<row.length; j++){
+      const cell = row[j];
+      if(cell === undefined || cell === null) continue;
+      const cellStr = String(cell).trim();
+      let m1 = cellStr.match(explicitYMRegex);
+      let m2 = !m1 ? cellStr.match(monthOnlyRegex) : null;
+      if(m1){
+        const yr = parseInt(m1[1], 10);
+        const mo = parseInt(m1[2], 10);
+        if(mo >= 1 && mo <= 12){ tempMap[j] = {year:yr, month:mo}; matches++; }
+      } else if(m2){
+        const mo = parseInt(m2[1], 10);
+        if(mo >= 1 && mo <= 12){
+          // 학교 회계연도: 3~12월은 당해연도, 1~2월은 익년도
+          const yr = mo <= 2 ? baseFiscalYear + 1 : baseFiscalYear;
+          tempMap[j] = {year:yr, month:mo};
           matches++;
         }
+      } else if(cellStr.includes('합계') || cellStr.includes('총계') || cellStr.includes('총액')){
+        tempTotalIdx = j;
       }
-      else if(cellStr.includes('합계') || cellStr.includes('총계') || cellStr.includes('총액')) tempTotalIdx=j;
     }
-    if(matches>=3){ colMap=tempMap; totalColIndex=tempTotalIdx; headerRowIdx=i; break; }
+    if(matches >= 3){
+      colMap = tempMap;
+      totalColIndex = tempTotalIdx;
+      headerRowIdx = i;
+      break;
+    }
   }
-  if(Object.keys(colMap).length===0) return null;
+  if(Object.keys(colMap).length === 0) return null;
 
-  let sumRow=null;
-  for(let i=headerRowIdx+1;i<jsonData.length;i++){
-    let row = jsonData[i];
+  let sumRow = null, sumRowIdx = -1;
+  for(let i=headerRowIdx+1; i<jsonData.length; i++){
+    const row = jsonData[i];
     if(!row) continue;
-    let found=false;
-    for(let j=0;j<row.length;j++){ if(row[j]!==undefined && row[j]!==null && String(row[j]).includes('합계')){ found=true; break; } }
-    if(found){ sumRow=row; break; }
+    for(let j=0; j<Math.min(5, row.length); j++){
+      if(row[j] !== undefined && row[j] !== null){
+        const label = String(row[j]).replace(/\s+/g,'');
+        if(label === '합계' || label === '급여합계' || label === '지급총액' || label === '총계' || label.includes('지급합계')){
+          sumRow = row; sumRowIdx = i; break;
+        }
+      }
+    }
+    if(sumRow) break;
+  }
+  // 엄격 매칭 실패 시 '합계' 포함 행 재탐색
+  if(!sumRow){
+    for(let i=headerRowIdx+1; i<jsonData.length; i++){
+      const row = jsonData[i];
+      if(!row) continue;
+      if(row.some(c => c !== undefined && c !== null && String(c).includes('합계'))){
+        sumRow = row; sumRowIdx = i; break;
+      }
+    }
   }
   if(!sumRow) return null;
 
-  let monthCols = Object.keys(colMap).map(Number).sort((a,b)=>a-b);
-  let monthlyTotal={};
-  let minYM=Infinity, maxYM=-Infinity, fileMinDate=null, fileMaxDate=null;
+  const monthCols = Object.keys(colMap).map(Number).sort((a,b)=>a-b);
+  const monthlyTotal = {};
+  let minYM = Infinity, maxYM = -Infinity, fileMinDate = null, fileMaxDate = null;
+
   monthCols.forEach(colIdx=>{
-    let {year,month} = colMap[colIdx];
+    const {year, month} = colMap[colIdx];
     monthlyTotal[colIdx] = parseNum(sumRow[colIdx]);
-    let ym = year*12+month;
-    if(ym<minYM){ minYM=ym; fileMinDate=new Date(year,month-1,1); }
-    if(ym>maxYM){ maxYM=ym; fileMaxDate=new Date(year,month,0); }
+    const ym = year*12 + (month - 1);
+    if(ym < minYM){ minYM = ym; fileMinDate = new Date(year, month-1, 1); }
+    if(ym > maxYM){ maxYM = ym; fileMaxDate = new Date(year, month, 0); }
   });
-  let itemRows=[];
-  for(let i=headerRowIdx+1;i<jsonData.length;i++){
-    let row = jsonData[i];
-    if(!row || row.length===0) continue;
-    let matchedExcludeName=null, matchedLumpName=null;
-    for(let j=0;j<row.length;j++){
-      let cell = row[j];
-      if(cell===undefined||cell===null) continue;
-      let s = String(cell).trim();
+
+  const itemRows = [];
+  for(let i=headerRowIdx+1; i<jsonData.length; i++){
+    if(i === sumRowIdx) continue;
+    const row = jsonData[i];
+    if(!row || row.length === 0) continue;
+    let matchedExcludeName = null, matchedLumpName = null;
+    const maxNameCol = Math.min(monthCols[0], row.length);
+    for(let j=0; j<maxNameCol; j++){
+      const cell = row[j];
+      if(cell === undefined || cell === null) continue;
+      const s = String(cell).trim();
       if(!s) continue;
-      if(!matchedExcludeName && isExcludedItem(s)){ matchedExcludeName=s; break; }
-      if(!matchedLumpName && isAnnualLumpItem(s)) matchedLumpName=s;
+      if(isExcludedItem(s)){ matchedExcludeName = s; break; }
+      if(isAnnualLumpItem(s)){ matchedLumpName = s; break; }
     }
     if(matchedExcludeName || matchedLumpName){
-      let values={};
-      monthCols.forEach(c=>{ values[c]=parseNum(row[c]); });
-      itemRows.push({ name: matchedExcludeName||matchedLumpName, type: matchedExcludeName?'exclude':'lump', values });
+      const values = {};
+      monthCols.forEach(c => { values[c] = parseNum(row[c]); });
+      itemRows.push({
+        name: matchedExcludeName || matchedLumpName,
+        type: matchedExcludeName ? 'exclude' : 'lump',
+        values
+      });
     }
   }
-  let excludedAllFull=0, lumpAllFull=0;
-  itemRows.forEach(item=>{
-    let sum = monthCols.reduce((a,c)=>a+(item.values[c]||0),0);
-    if(item.type==='exclude') excludedAllFull+=sum; else lumpAllFull+=sum;
-  });
-  let totalMonthlySumFull = monthCols.reduce((a,c)=>a+(monthlyTotal[c]||0),0);
+
+  const totalMonthlySumFull = monthCols.reduce((a,c)=>a+(monthlyTotal[c]||0), 0);
   let crossCheckWarning = null;
-  if(totalColIndex!==-1){
-    let totalCellVal = parseNum(sumRow[totalColIndex]);
-    if(Math.abs(totalCellVal-totalMonthlySumFull)>10){
-      crossCheckWarning = '엑셀 내 합계셀('+totalCellVal.toLocaleString()+')과 월별 합산값('+totalMonthlySumFull.toLocaleString()+')이 일치하지 않습니다.';
+  if(totalColIndex !== -1){
+    const totalCellVal = parseNum(sumRow[totalColIndex]);
+    if(totalCellVal > 0 && Math.abs(totalCellVal - totalMonthlySumFull) > 10){
+      crossCheckWarning = '합계셀(' + totalCellVal.toLocaleString() + ')과 월별합(' + totalMonthlySumFull.toLocaleString() + ') 불일치';
     }
   }
-  let yearStr = fileName.split('.')[0];
-  for(let i=0;i<Math.min(20,jsonData.length);i++){
-    if(!jsonData[i]) continue;
-    for(let j=0;j<jsonData[i].length;j++){
-      let cell = jsonData[i][j];
-      if(typeof cell==='string' && cell.includes('20')){
-        let ym = cell.match(/20\d{2}/);
-        if(ym){ yearStr=ym[0]; break; }
-      }
-    }
-  }
-  return {colMap, monthCols, monthlyTotal, itemRows, fileMinDate, fileMaxDate, yearStr, crossCheckWarning};
+  return {colMap, monthCols, monthlyTotal, itemRows, fileMinDate, fileMaxDate, crossCheckWarning};
 }
+
 function computeAggregateForRange(raw, vacSet, rangeStart, rangeEnd){
-  let rangeStartYM = rangeStart.getFullYear()*12+rangeStart.getMonth();
-  let rangeEndYM = rangeEnd.getFullYear()*12+rangeEnd.getMonth();
-  let relevantCols = raw.monthCols.filter(c=>{
-    let {year,month} = raw.colMap[c];
-    let ym = year*12+(month-1);
-    return ym>=rangeStartYM && ym<=rangeEndYM;
+  const rangeStartYM = rangeStart.getFullYear()*12 + rangeStart.getMonth();
+  const rangeEndYM = rangeEnd.getFullYear()*12 + rangeEnd.getMonth();
+  const relevantCols = raw.monthCols.filter(c=>{
+    const {year, month} = raw.colMap[c];
+    const ym = year*12 + (month - 1);
+    return ym >= rangeStartYM && ym <= rangeEndYM;
   });
-  let exclusionByCol={}, lumpByCol={};
+
+  const exclusionByCol = {}, lumpByCol = {};
   relevantCols.forEach(c=>{ exclusionByCol[c]=0; lumpByCol[c]=0; });
-  let excludedAll=0, lumpAll=0, excludedDetails=[], lumpDetails=[];
+  let excludedAll = 0, lumpAll = 0;
+
   raw.itemRows.forEach(item=>{
-    let itemSum=0;
+    let itemSum = 0;
     relevantCols.forEach(c=>{
-      let v = item.values[c]||0;
-      itemSum+=v;
-      if(item.type==='exclude') exclusionByCol[c]+=v; else lumpByCol[c]+=v;
+      const v = item.values[c] || 0;
+      itemSum += v;
+      if(item.type === 'exclude') exclusionByCol[c] += v;
+      else lumpByCol[c] += v;
     });
-    if(itemSum!==0){
-      if(item.type==='exclude'){ excludedAll+=itemSum; excludedDetails.push(item.name+' -'+itemSum.toLocaleString()); }
-      else { lumpAll+=itemSum; lumpDetails.push(item.name+' '+itemSum.toLocaleString()); }
+    if(itemSum !== 0){
+      if(item.type === 'exclude') excludedAll += itemSum;
+      else lumpAll += itemSum;
     }
   });
-  let annualRegularAll=0, semesterRegularWage=0;
+
+  let annualRegularAll = 0, semesterRegularWage = 0;
   relevantCols.forEach(c=>{
-    let {month} = raw.colMap[c];
-    let regularVal = (raw.monthlyTotal[c]||0) - (exclusionByCol[c]||0) - (lumpByCol[c]||0);
+    const {month} = raw.colMap[c];
+    const regularVal = (raw.monthlyTotal[c] || 0) - (exclusionByCol[c] || 0) - (lumpByCol[c] || 0);
     annualRegularAll += regularVal;
     if(!vacSet.has(month)) semesterRegularWage += regularVal;
   });
-  let annualWageForRegular = annualRegularAll + lumpAll;
-  return {semesterRegularWage, annualLumpSum: lumpAll, annualRegularAll, annualWageForRegular, excludedAll, excludedDetails, lumpDetails};
+
+  return {
+    semesterRegularWage,
+    annualLumpSum: lumpAll,
+    annualRegularAll,
+    excludedAll
+  };
 }
 
 function calculateFinalResults(){
-  let totalDC = parseNum(document.getElementById('wage-sum-total').innerText);
-  if(totalDC<=0){ alert('임금 정보를 먼저 입력해주세요.'); return; }
-  document.getElementById('f-total-payment').innerText = totalDC.toLocaleString()+' 원';
-  document.getElementById('resultSection').style.display='block';
+  const totalDC = parseNum(document.getElementById('wage-sum-total').innerText);
+  if(totalDC <= 0){ alert('임금 정보를 먼저 입력해주세요.'); return; }
+  document.getElementById('f-total-payment').innerText = totalDC.toLocaleString() + ' 원';
+  document.getElementById('resultSection').style.display = 'block';
   updateSettlement();
   document.getElementById('resultSection').scrollIntoView({behavior:'smooth'});
 }
+
 function updateSettlement(){
-  let total = parseNum(document.getElementById('f-total-payment').innerText);
-  let prev = parseNum(document.getElementById('prevAccrued').value);
-  let thisTime = total - prev;
-  document.getElementById('f-this-time').innerText = thisTime.toLocaleString()+' 원';
+  const total = parseNum(document.getElementById('f-total-payment').innerText);
+  const prev = parseNum(document.getElementById('prevAccrued').value);
+  const thisTime = total - prev;
+  document.getElementById('f-this-time').innerText = thisTime.toLocaleString() + ' 원';
 }
 
 function doPrint(){
   const name = document.getElementById('workerName').value || '-';
   const job = document.getElementById('jobTitle').value || '-';
-  const wType = document.getElementById('workerType').value==='regular' ? '상시근무자':'방학중 비근무자';
+  const wTypeVal = document.getElementById('workerType').value;
+  const wType = wTypeVal === 'regular' ? '상시전일근무자' : '방학 중 비근무자';
+  const wHours = document.getElementById('workHours').value + '시간';
   const startStr = document.getElementById('startDate').value;
   const endStr = document.getElementById('endDate').value;
-  let periodStr='-', periodDays='-';
+
+  let periodStr = '-', periodDays = '-';
   if(startStr && endStr){
-    const s = new Date(startStr);
-    const e = new Date(endStr);
-    periodDays = (Math.round((e-s)/(1000*3600*24))+1)+'일';
-    periodStr = startStr+' ~ '+toIso(e);
+    const s = parseLocalDate(startStr);
+    const e = parseLocalDate(endStr);
+    periodDays = (Math.round((e - s)/(1000*3600*24)) + 1).toLocaleString() + '일';
+    periodStr = startStr + ' ~ ' + endStr;
   }
   document.getElementById('pf_name').innerText = name;
   document.getElementById('pf_job').innerText = job;
   document.getElementById('pf_period').innerText = periodStr;
   document.getElementById('pf_periodDays').innerText = periodDays;
   document.getElementById('pf_workType').innerText = wType;
+  document.getElementById('pf_workHours').innerText = wHours;
 
   const body = document.getElementById('pf_yearBody');
-  body.innerHTML='';
+  body.innerHTML = '';
   document.querySelectorAll('#tbody-wage tr').forEach(tr=>{
-    const label = tr.dataset.periodLabel || '-';
-    let monthly=0, irregular=0;
-    const mEl = tr.querySelector('.monthly-wage-val') || tr.querySelector('.semester-wage-val');
-    const iEl = tr.querySelector('.irregular-wage-val') || tr.querySelector('.annual-wage-val');
-    if(mEl) monthly = parseNum(mEl.value);
-    if(iEl) irregular = parseNum(iEl.value);
-    const amt = tr.querySelector('.row-dc-amt').innerText;
+    const labelInput = tr.querySelector('.period-label-input');
+    const label = labelInput ? labelInput.value : (tr.dataset.periodLabel || '-');
+    const monthly = parseNum(tr.querySelector('.monthly-wage-val').value);
+    const annual = parseNum(tr.querySelector('.annual-wage-val').value);
+    const svc = tr.querySelector('.svc-months-input') ? tr.querySelector('.svc-months-input').value : '12';
+    let monthDesc = '';
+    if(tr.dataset.rowType === 'vacation'){
+      const sem = tr.querySelector('.sem-months-input') ? tr.querySelector('.sem-months-input').value : '8';
+      monthDesc = '학기중 ' + sem + '개월 / 근속 ' + svc + '개월';
+    } else {
+      const wrk = tr.querySelector('.work-months-input') ? tr.querySelector('.work-months-input').value : '12';
+      monthDesc = '근무 ' + wrk + '개월 / 근속 ' + svc + '개월';
+    }
+    const amt = tr.querySelector('.dc-val').innerText;
     const row = document.createElement('tr');
-    row.innerHTML = '<td>'+label+'</td><td>'+monthly.toLocaleString()+'원</td><td>'+irregular.toLocaleString()+'원</td><td>'+amt+'원</td>';
+    row.innerHTML =
+      '<td>' + label + '</td>' +
+      '<td>' + monthDesc + '</td>' +
+      '<td style="text-align:right;">' + monthly.toLocaleString() + '원</td>' +
+      '<td style="text-align:right;">' + annual.toLocaleString() + '원</td>' +
+      '<td style="text-align:right; font-weight:700;">' + amt + '원</td>';
     body.appendChild(row);
   });
 
   document.getElementById('pf_total').innerText = document.getElementById('f-total-payment').innerText;
-  document.getElementById('pf_prev').innerText = parseNum(document.getElementById('prevAccrued').value).toLocaleString()+' 원';
+  document.getElementById('pf_prev').innerText = parseNum(document.getElementById('prevAccrued').value).toLocaleString() + ' 원';
   document.getElementById('pf_final').innerText = document.getElementById('f-this-time').innerText;
 
   window.print();
 }
 
 function resetCalculator(){
-  const confirmed = confirm('입력한 모든 내용이 초기화됩니다. 계속하시겠습니까?');
-  if(!confirmed) return;
-  document.getElementById('workerName').value='';
-  document.getElementById('jobTitle').value='';
-  document.getElementById('workerType').selectedIndex=0;
-  document.getElementById('workHours').selectedIndex=0;
-  document.getElementById('startDate').value='';
-  document.getElementById('endDate').value='';
-  document.getElementById('vmGrid').innerHTML='';
-  document.getElementById('vacationMonthBox').style.display='none';
-  document.getElementById('tbody-wage').innerHTML='';
+  if(!confirm('입력한 모든 내용이 초기화됩니다. 계속하시겠습니까?')) return;
+  document.getElementById('workerName').value = '';
+  document.getElementById('jobTitle').value = '';
+  document.getElementById('workerType').selectedIndex = 0;
+  document.getElementById('workHours').selectedIndex = 0;
+  document.getElementById('startDate').value = '';
+  document.getElementById('endDate').value = '';
+  document.getElementById('dateNoticeBanner').style.display = 'none';
+  document.getElementById('uploadLogBox').style.display = 'none';
+  document.getElementById('vmGrid').innerHTML = '';
+  document.getElementById('vacationMonthBox').style.display = 'none';
+  document.getElementById('tbody-wage').innerHTML = '';
+  document.getElementById('prevAccrued').value = '0';
   updateTableTotal();
-  document.getElementById('wageSection').style.display='none';
-  document.getElementById('resultSection').style.display='none';
+  document.getElementById('wageSection').style.display = 'none';
+  document.getElementById('resultSection').style.display = 'none';
   window.scrollTo({top:0, behavior:'smooth'});
 }
 </script>
